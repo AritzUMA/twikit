@@ -106,21 +106,64 @@ class Tweet:
         self.related_tweets: list[Tweet] | None = None
         self.thread: list[Tweet] | None = None
 
+
+    @property
+    def bookmark_count(self) -> int:
+        return self._legacy.get('bookmark_count', 0)
+
+    @property
+    def bookmarked(self) -> bool:
+        return self._legacy.get('bookmarked', False)
+
+    @property
+    def conversation_id(self) -> str | None:
+        return self._legacy.get('conversation_id_str')
+
+    @property
+    def quoted_status_id(self) -> str | None:
+        return self._legacy.get('quoted_status_id_str')
+
+    @property
+    def quoted_status_permalink(self) -> dict | None:
+        return self._legacy.get('quoted_status_permalink')
+
+    @property
+    def display_text_range(self) -> list | None:
+        return self._legacy.get('display_text_range')
+
+    @property
+    def is_translatable(self) -> bool:
+        return self._data.get('is_translatable', False)
+
+    @property
+    def edit_control(self) -> dict | None:
+        return self._data.get('edit_control')
+
+    @property
+    def is_edit_eligible(self) -> bool:
+        ec = self._data.get('edit_control', {})
+        return ec.get('is_edit_eligible', False)
+
+    @property
+    def edits_remaining(self) -> int:
+        ec = self._data.get('edit_control', {})
+        return int(ec.get('edits_remaining', 0))
+
     @property
     def id(self) -> str:
         return self._data['rest_id']
 
     @property
     def created_at(self) -> str:
-        return self._legacy['created_at']
+        return self._legacy.get('created_at')
 
     @property
     def text(self) -> str:
-        return self._legacy['full_text']
+        return self._legacy.get('full_text')
 
     @property
     def lang(self) -> str:
-        return self._legacy['lang']
+        return self._legacy.get('lang')
 
     @property
     def in_reply_to(self) -> str | None:
@@ -128,7 +171,7 @@ class Tweet:
 
     @property
     def is_quote_status(self) -> bool:
-        return self._legacy['is_quote_status']
+        return self._legacy.get('is_quote_status', False)
 
     @property
     def possibly_sensitive(self) -> bool:
@@ -144,19 +187,19 @@ class Tweet:
 
     @property
     def reply_count(self) -> int:
-        return self._legacy['reply_count']
+        return self._legacy.get('reply_count', 0)
 
     @property
     def favorite_count(self) -> int:
-        return self._legacy['favorite_count']
+        return self._legacy.get('favorite_count', 0)
 
     @property
     def favorited(self) -> bool:
-        return self._legacy['favorited']
+        return self._legacy.get('favorited', False)
 
     @property
     def retweet_count(self) -> int:
-        return self._legacy['retweet_count']
+        return self._legacy.get('retweet_count', 0)
 
     @property
     def _place_data(self):
