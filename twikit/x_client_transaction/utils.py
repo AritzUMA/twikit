@@ -8,7 +8,7 @@ async def handle_x_migration(session, headers):
     home_page = None
     migration_redirection_regex = re.compile(
         r"""(http(?:s)?://(?:www\.)?(twitter|x){1}\.com(/x)?/migrate([/?])?tok=[a-zA-Z0-9%\-_]+)+""", re.VERBOSE)
-    response = await session.request(method="GET", url="https://x.com", headers=headers)
+    response = await session.request(method="GET", url="https://x.com/i/jf/", headers=headers)
     home_page = bs4.BeautifulSoup(response.content, 'lxml')
     migration_url = home_page.select_one("meta[http-equiv='refresh']")
     migration_redirection_url = re.search(migration_redirection_regex, str(
